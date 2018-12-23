@@ -20,11 +20,11 @@
 > 为了方便及高效收集函数执行过程，我们为每个插桩的函数分配一个独立 ID，在插桩过程中，记录插桩的函数签名及分配的 ID，在插桩完成后输入一份 mapping，作为数据上报后的解析支持。
 
 归纳起来，编译器所做的工作如下图：
-![Instrumentation](assets/img/wiki/trace-canary/Instrumentation.png)
+![Instrumentation](https://github.com/Tencent/matrix/blob/dev/assets/img/wiki/trace-canary/Instrumentation.png)
 
 ### 运行期
 编译期已经对全局的函数进行插桩，在运行期间每个函数的执行都会调用 MethodBeat.i/o 的方法，如果是在主线程中执行，则在 MethodBeat.i/o 中获取当前时间戳距离 MethodBeat 模块初始化时间的 offset（为了压缩数据），并将当前执行的是 MethodBeat i或者o、mehtod id 及时间 offset，存放到一个 long 类型变量中，记录到一个预先初始化好的数组 long[] 中 index 的位置（预先分配记录数据的 buffer 长度为 100w，内存占用约 7.6M）。数据存储如下图：
-![data-format](assets/img/wiki/trace-canary/data-format.png)
+![data-format](https://github.com/Tencent/matrix/blob/dev/assets/img/wiki/trace-canary/data-format.jpg)
 
 通过向 Choreographer 注册监听，在每一帧 doframe 回调时判断距离上一帧的时间差是否超出阈值（卡顿），如果超出阈值，则获取数组 index 前的所有数据（即两帧之间的函数执行信息）进行分析上报，最后在每次 doFrame 后将 index 重置为0。
 
@@ -33,7 +33,7 @@
 如果将收集的原始数据进行上报，数据量很大而且后台很难聚类有问题的堆栈，所以在上报之前需要对采集的数据进行简单的整合及裁剪，并分析出一个能代表卡顿堆栈的 key，方便后台聚合。
 
 通过遍历采集的 buffer ，相邻 i 与 o 为一次完整函数执行，计算出一个调用树及每个函数执行耗时，并对每一级中的一些相同执行函数做聚合，最后通过一个简单的策略分析出主要耗时的那一级函数，作为代表卡顿堆栈的key。过程如下：
-![stack-cut](assets/img/wiki/trace-canary/stack-cut.png)
+![stack-cut](https://github.com/Tencent/matrix/blob/dev/assets/img/wiki/trace-canary/stack-cut.jpg)
 
 
 ## 性能损耗
