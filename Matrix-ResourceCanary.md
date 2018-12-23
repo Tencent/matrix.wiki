@@ -92,7 +92,7 @@ GC Root是指这样一类对象，他们本身并不被其他生命周期更长�
 Hprof文件中包含了Dump时刻内存中的所有对象的信息，包括类的描述，实例的数据和引用关系，线程的栈信息等。具体可参考[这份文档](http://hg.openjdk.java.net/jdk8/jdk8/jdk/raw-file/43cb25339b55/src/share/demo/jvmti/hprof/manual.html)中的Binary Dump Format一节。按照文档描述的格式将Hprof中的实例信息解析成描述引用关系的图结构后，套用经典的图搜索算法即可找到泄漏的Activity到GC Root的强引用链了。
 
 大多数时候这样的强引用链不止一条，全部找出来会让一次分析操作的耗时大大增加，延长了整个测试流程的周期，而且对解决问题并没有更多帮助。实际上我们只需要找到最短的那条就可以了。如下图：
-![图片标题](https://yunpan.oa.tencent.com/note/api/file/getImage?fileId=5c0783f06f0b932c36a50ed9)
+![ref-graph](assets/img/wiki/resource-canary/ref-graph.png)
 
 这种情况下只要切断蓝色箭头即可使泄漏的Activity与GC Root脱离联系。如果持有泄漏的Activity的GC Root不止一个，或者从GC Root出发的引用不止一条，在Matrix框架成为流程化工具的背景下我们可以通过多次检测来解决，这样至少保证了每次执行ResourceCanary模块的耗时稳定在一个可预计的范围内，不至于在极端情况下耽误其他流程。
 
@@ -119,8 +119,7 @@ Hprof文件中包含了Dump时刻内存中的所有对象的信息，包括类�
 ### 减少误报
 
 LeakCanary的监测部分的工作流程如下图所示：
-![图片标题](https://yunpan.oa.tencent.com/note/api/file/getImage?fileId=5c0784386f0b932c36a50eda)
-
+![leakcanary-watcher-route](assets/img/wiki/resource-canary/leakcanary-watcher-route.png)
 
 可见其对Activity是否泄漏的判断依赖VM会将可回收的对象加入WeakReference关联的ReferenceQueue这一特性，在Demo的测试过程中我们发现这中做法在个别系统上可能存在误报，原因大致如下：
 
