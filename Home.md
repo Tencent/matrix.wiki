@@ -7,4 +7,6 @@
 * [Matrix-ResourceCanary](https://github.com/Tencent/matrix/wiki/Matrix-ResourceCanary)
 * [Matrix 输出内容的含义解析](https://github.com/Tencent/matrix/wiki/Matrix--%E8%BE%93%E5%87%BA%E5%86%85%E5%AE%B9%E7%9A%84%E5%90%AB%E4%B9%89%E8%A7%A3%E6%9E%90)
 * [Matrix-Trace 卡顿插桩方案](https://github.com/Tencent/matrix/wiki/Matrix-Trace-%E5%8D%A1%E9%A1%BF%E6%8F%92%E6%A1%A9%E6%96%B9%E6%A1%88)
+* [Matrix 各 Plugin 场景说明
+](https://github.com/Tencent/matrix/wiki/Matrix-%E5%90%84-Plugin-%E5%9C%BA%E6%99%AF%E8%AF%B4%E6%98%8E)
  
