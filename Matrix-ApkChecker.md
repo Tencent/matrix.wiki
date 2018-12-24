@@ -189,45 +189,45 @@ Matrix-ApkChecker的命令行参数比较多，主要包括global参数和option
 其中，mm.html 和 mm.json 是微信使用的自定义输出格式，Matrix-ApkChecker默认提供 html 、json、mm.html 以及 mm.json 四种输出格式。
 
 ### 功能
-			
+
 Matrix-ApkChecker 当前主要包含以下功能
 
 - 读取manifest的信息
 > 从AndroidManifest.xml文件中读取apk的全局信息，如packageName、versionCode等。
-	
+
 - 按文件大小排序列出apk中包含的文件
 > 列出超过一定大小的文件，可按文件后缀过滤，并且按文件大小排序
-		
+
 - 统计方法数
 > 统计dex包含的方法数，并支持将输出结果按照类名(class)或者包名(package)来分组
-		
+
 - 检查是否经过了资源混淆(AndResGuard)
 > 检查apk是否经过了资源混淆，推荐使用资源混淆来进一步减小apk的大小
- 
+
 - 搜索不含alpha通道的png文件
 > 对于不含alpha通道的png文件，可以转成jpg格式来减少文件的大小
-		
+
 - 检查是否包含多个ABI版本的动态库
 > so文件的大小可能会在apk文件大小中占很大的比例，可以考虑在apk中只包含一个ABI版本的动态库
-	
+
 - 搜索未经压缩的文件类型
 > 某个文件类型的所有文件都没有经过压缩，可以考虑是否需要压缩
-	
+
 - 统计apk中包含的R类以及R类中的field count
 > 编译之后，代码中对资源的引用都会优化成int常量，除了R.styleable之外，其他的R类其实都可以删除
-	
+
 - 搜索冗余的文件
 > 对于两个内容完全相同的文件，应该去冗余
-	
+
 - 检查是否有多个动态库静态链接了STL
 > 如果有多个动态库都依赖了STL，应该采用动态链接的方式而非多个动态库都去静态链接STL
-	
+
 - 搜索apk中包含的无用资源
 > apk中未经使用到的资源，应该予以删除
-		
+
 - 搜索apk中包含的无用assets文件
 > apk中未经使用的assets文件，应该予以删除
-	
+
 - 搜索apk中未经裁剪的动态库文件
 > 动态库经过裁剪之后，文件大小通常会减小很多
 
@@ -373,8 +373,4 @@ Matrix-ApkChecker 当前主要包含以下功能
 ![chart-pie](https://github.com/Tencent/matrix/blob/dev/assets/img/wiki/apk-checker/chart-pie.png)
 对于该版本可能存在的问题，也会给出对应的suggesstion ：
 ![chart-suggests](https://github.com/Tencent/matrix/blob/dev/assets/img/wiki/apk-checker/chart-suggests.png)
-
-
-### 未来计划
-Matrix系统将在不久之后开源出去，Matrix-ApkChecker作为其中一部分也将随同Matrix一起开源。欢迎大家使用Matrix来监控和持续提高App的质量，也欢迎大家提出各种意见和建议。
 
