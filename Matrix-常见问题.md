@@ -25,9 +25,13 @@ Matrix是一个开源项目，希望大家遇到问题时要学会先思考，�
 
 ## Matrix 常见问题
 1. 支持哪些平台？   
-   
+
     当前主要是android平台，但ios也有部分在使用了，后续会继续完善
 
 2. ResourceCanary InputMethodManager 误报问题 
 
     由于部分 ROM 的 InputMethodManager 中存在一个 Context 成员变量会持有当前 Activity，且 InputMethodManager 是一个全局单例，因此会导致 ResourceCanary 在这些 ROM 上产生误报。实际使用时需要在后台分析过程中，根据分析出来的引用链（引用链中含有 InputMethodManager）过滤掉这类误报。
+
+3. 模拟器中点击 “IO_CANARY" 出现 “signal 31 (SIGSYS), code 1 (SYS_SECCOMP)” crash
+
+   IO 检测方案中使用了 elf_hook，在 x86 环境中相关 API 被禁用，请在真机中测试使用。
