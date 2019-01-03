@@ -9,7 +9,7 @@
 java -jar ApkChecker.jar
 ```
 
-即可以查看Matrix-ApkChecker的使用说明
+即可以查看Matrix-ApkChecker的使用说明 （**注意：下面所说的路径为完整路径，非相对路径**）
 ```bash
 Usages: 
     --config CONFIG-FILE-PATH
