@@ -35,3 +35,5 @@ Matrix 是一个开源项目，希望大家遇到问题时要学会先思考，�
 3. 模拟器中点击 “IO_CANARY" 出现 “signal 31 (SIGSYS), code 1 (SYS_SECCOMP)” crash
 
    IO 检测方案中使用了 elf_hook，在 x86 环境中相关 API 被禁用，请在真机中测试使用。
+
+4. Matrix 上报到哪里呢？有没有网站可以查看到?
