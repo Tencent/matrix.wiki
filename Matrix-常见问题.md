@@ -37,3 +37,6 @@ Matrix 是一个开源项目，希望大家遇到问题时要学会先思考，�
    IO 检测方案中使用了 elf_hook，在 x86 环境中相关 API 被禁用，请在真机中测试使用。
 
 4. Matrix 上报到哪里呢？有没有网站可以查看到?
+
+   当前matrix只是作为性能探针插件提供，无对外的管理后台服务。 数据上报的内容可以通过继承DefaultPluginListener来获取。
+而evilmethod的堆栈反解，在sample中有例子可查([issue#57](https://github.com/Tencent/matrix/issues/57))
