@@ -26,7 +26,7 @@ Matrix 是一个开源项目，希望大家遇到问题时要学会先思考，�
 ## Matrix 常见问题
 1. 支持哪些平台？   
 
-    当前主要是 android 平台，但 ios 也有部分在使用了，后续会继续完善
+    当前主要是 android 平台，即将发布ios和mac平台的版本，敬请期待。
 
 2. ResourceCanary InputMethodManager 误报问题 
 
