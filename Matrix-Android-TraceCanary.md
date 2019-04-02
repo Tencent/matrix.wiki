@@ -1,4 +1,4 @@
-##初恋·卡顿
+## 初恋·卡顿
 Baby 不要再哭泣，这一幕多么熟悉～
 ![Carton](images/trace/caton.png)
 
