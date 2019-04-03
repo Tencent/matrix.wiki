@@ -151,7 +151,7 @@ WCBlockMonitorConfiguration 的各个配置字段说明：
 
 ## WCMemoryStatPlugin
 
-WCMemoryStatPlugin 是一款性能优化到极致的爆内存监控工具。关于内存监控的原理，可参见：[iOS微信内存监控](https://mp.weixin.qq.com/s/CiqMlEIp1Ir2EJSDGgMooQ)。监控返回的数据格式，可参见：[Matrix for iOS/macOS 数据格式说明](https://github.com/Tencent/matrix/wiki/Matrix-for-iOS-macOS-%E6%95%B0%E6%8D%AE%E6%A0%BC%E5%BC%8F%E8%AF%B4%E6%98%8E)。
+WCMemoryStatPlugin 是一款性能优化到极致的内存监控工具。关于内存监控的原理，可参见：[iOS微信内存监控](https://mp.weixin.qq.com/s/CiqMlEIp1Ir2EJSDGgMooQ)。监控返回的数据格式，可参见：[Matrix for iOS/macOS 数据格式说明](https://github.com/Tencent/matrix/wiki/Matrix-for-iOS-macOS-%E6%95%B0%E6%8D%AE%E6%A0%BC%E5%BC%8F%E8%AF%B4%E6%98%8E)。
 
 #### 重要
 
