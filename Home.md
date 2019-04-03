@@ -22,6 +22,8 @@
      * [数据格式](https://github.com/Tencent/matrix/wiki/apple-data-format-info)
    * 技术文档
      * [iOS微信卡顿监控](https://github.com/Tencent/matrix/wiki/ios-wechat-blockmonitor-cn)
+     * [iOS微信内存监控](https://mp.weixin.qq.com/s/CiqMlEIp1Ir2EJSDGgMooQ)
+
 * English
    * Basic Tutorial
    * Advanced Tutorial
