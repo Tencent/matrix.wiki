@@ -27,11 +27,11 @@
 
 Runloop 的详细介绍可以参考：[深入理解RunLoop](https://blog.ibireme.com/2015/05/18/runloop/)，一个简易的 Runloop 流程如下所示：
 
-![简易Runloop模型](images/blockmonitor/简易Runloop模型.png)
+![简易Runloop模型](images/blockmonitor/simple-runloop-model.png)
 
 Matrix 卡顿监控在 Runloop 的起始最开始和结束最末尾位置添加 Observer，从而获得主线程的开始和结束状态。卡顿监控起一个子线程定时检查主线程的状态，当主线程的状态运行超过一定阈值则认为主线程卡顿，从而标记为一个卡顿。
 
-![主线程卡顿检测](images/blockmonitor/主线程卡顿检测.png)
+![主线程卡顿检测](images/blockmonitor/main-thread-lag-check.png)
 
 目前微信使用的卡顿监控，主程序 Runloop 超时的阈值是 2 秒，子线程的检查周期是 1 秒。每隔 1 秒，子线程检查主线程的运行状态；如果检查到主线程 Runloop 运行超过 2 秒则认为是卡顿，并获得当前的线程快照。
 
@@ -54,7 +54,7 @@ Matrix 卡顿监控在 Runloop 的起始最开始和结束最末尾位置添加 
 
 例如，主线程在绘制一个微信logo，过程如下：
 
-![画微信logo](images/blockmonitor/画微信logo.png)
+![画微信logo](images/blockmonitor/draw-wechat-logo.png)
 
 子线程在检测到超出阈值时获得的线程快照，主线程的当前任务是“画小气泡”。但其实“画大气泡”才是耗时操作，导致主线程超时的主要原因。**Matrix 卡顿监控通过主线程耗时堆栈提取来解决这个问题。**
 
@@ -62,7 +62,7 @@ Matrix 卡顿监控在 Runloop 的起始最开始和结束最末尾位置添加 
 
 微信的策略是每隔 50 毫秒获取一次主线程堆栈，保存最近 20 个主线程堆栈。这个会增加 3% 的 CPU 占用，内存占用可以忽略不计。
 
-![耗时堆栈提取](images/blockmonitor/耗时堆栈提取.png)
+![耗时堆栈提取](images/blockmonitor/time-cost-stack-fetch.png)
 
 当主线程检测到卡顿时，通过对保存到循坏队列中的堆栈进行回溯，获取最近最耗时堆栈。
 
@@ -74,13 +74,13 @@ Matrix 卡顿监控在 Runloop 的起始最开始和结束最末尾位置添加 
 
 获得的最近最耗时堆栈会附带到卡顿文件中。
 
-![栈回溯](images/blockmonitor/栈回溯.png)
+![栈回溯](images/blockmonitor/stack-back.png)
 
 ## 卡死卡顿
 
 Matrix 中内置了应用被杀原因的检测机制。这个机制从 [Facebook 的博文](https://code.fb.com/ios/reducing-fooms-in-the-facebook-ios-app) 中获得灵感，在其基础上增加了系统强杀的判定。Matrix 检测应用被杀原因的具体机制如下图所示：
 
-![应用被杀原因检查](images/blockmonitor/应用被杀原因检查.png)
+![应用被杀原因检查](images/blockmonitor/why-app-killed.png)
 
 **Matrix 检测到应用卡死被强杀，会把应用上次存活时的最后一份卡顿日志标记为卡死卡顿。**
 
