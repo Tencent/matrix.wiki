@@ -47,13 +47,13 @@ The plugin will call back the crash log and the lag log via `- (void)onReportIss
 
 When the `issueTag` of the `MatrixIssue` object is `+[WCCrashBlockMonitorPlugin getTag]` and the `reportType` is `EMCrashBlockReportType_Crash`, the data carried by `MatrixIssue` is the crash log.
 
-The crash log data format is **JSON**: [sample](Resource/crash-sample.txt).
+The crash log data format is **JSON**: [sample](recource/crash-sample.txt).
 
 #### Lag Log
 
 When the `issueTag` of the `MatrixIssue` object is `+[WCCrashBlockMonitorPlugin getTag]` and the `reportType` is `EMCrashBlockReportType_Lag`, the data carried by `MatrixIssue` is the lag log.
 
-The lag log data format is **JSON**: [sample](Resource/block-killed-lag-sample.txt).
+The lag log data format is **JSON**: [sample](recource/block-killed-lag-sample.txt).
 
 In the `MatrixIssue` corresponding to the lag log, `customInfo` has additional info:
 	
@@ -75,7 +75,7 @@ The plugin will call back memory allocation and callstack related to a out-of-me
 
 When the `issueTag` of the `MatrixIssue` object is `+[WCMemoryStatPlugin getTag]`, the data carried by `MatrixIssue` is out-of-memory data.
 
-The out-of-memory report data format is **JSON**: [sample](Resource/oom-info-sample.txt). 
+The out-of-memory report data format is **JSON**: [sample](recource/oom-info-sample.txt). 
 
 **Important**
 >In the data, `uuid` refers to the binary uuid corresponding to the address, and `offset` is the address offset of the symbol in the binary.
