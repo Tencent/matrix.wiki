@@ -2,7 +2,7 @@
 
 ## WCCrashBlockMonitorPlugin
 
-WCCrashBlockMonitorPlugin 基于 [KSCrash](https://github.com/kstenerud/KSCrash) 框架开发，具有崩溃捕捉和卡顿监控能力。崩溃捕捉的能力和 KSCrash 框架一致，卡顿监控的原理可以参见：[iOS微信卡顿监控](https://github.com/Tencent/matrix/wiki/ios-wechat-blockmonitor-cn)。 监控返回数据格式可以参见：[Matrix for iOS/macOS 数据格式说明](https://github.com/Tencent/matrix/wiki/apple-data-format-info)。
+WCCrashBlockMonitorPlugin 基于 [KSCrash](https://github.com/kstenerud/KSCrash) 框架开发，具有崩溃捕捉和卡顿监控能力。崩溃捕捉的能力和 KSCrash 框架一致，卡顿监控的原理可以参见：[iOS微信卡顿监控](https://github.com/Tencent/matrix/wiki/Matrix-for-iOS-macOS-%E5%8D%A1%E9%A1%BF%E7%9B%91%E6%8E%A7%E5%8E%9F%E7%90%86)。 监控返回数据格式可以参见：[Matrix for iOS/macOS 数据格式说明](https://github.com/Tencent/matrix/wiki/Matrix-for-iOS-macOS-%E6%95%B0%E6%8D%AE%E6%A0%BC%E5%BC%8F%E8%AF%B4%E6%98%8E)。
 
 
 可以通过 WCCrashBlockMonitorConfig 对 WCCrashBlockMonitorPlugin 的监控能力进行定制。 如：
@@ -151,7 +151,7 @@ WCBlockMonitorConfiguration 的各个配置字段说明：
 
 ## WCMemoryStatPlugin
 
-WCMemoryStatPlugin 是一款性能优化到极致的爆内存监控工具。关于内存监控的原理，可参见：[iOS微信内存监控](https://mp.weixin.qq.com/s/CiqMlEIp1Ir2EJSDGgMooQ)。监控返回的数据格式，可参见：[Matrix for iOS/macOS 数据格式说明](https://github.com/Tencent/matrix/wiki/apple-data-format-info)。
+WCMemoryStatPlugin 是一款性能优化到极致的爆内存监控工具。关于内存监控的原理，可参见：[iOS微信内存监控](https://mp.weixin.qq.com/s/CiqMlEIp1Ir2EJSDGgMooQ)。监控返回的数据格式，可参见：[Matrix for iOS/macOS 数据格式说明](https://github.com/Tencent/matrix/wiki/Matrix-for-iOS-macOS-%E6%95%B0%E6%8D%AE%E6%A0%BC%E5%BC%8F%E8%AF%B4%E6%98%8E)。
 
 #### 重要
 
