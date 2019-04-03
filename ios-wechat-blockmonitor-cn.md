@@ -96,6 +96,6 @@ Matrix 卡顿监控不打开耗时堆栈提取，性能损耗可以忽略不计�
 
 卡顿监控依然在不断进行优化，不断扩展能力，近期我们计划会为它增添捕获应用耗电堆栈的能力，使其功能更加完备。
 
-我们将卡顿监控作为 Matrix 的一部分进行开源，希望能获得大家的意见和建议。开源地址：https://github.com/tencent/matrix，请给 Matrix 一个 Star！欢迎提出你的 issue 和 PR。
+我们将卡顿监控作为 Matrix 的一部分进行开源，希望能获得大家的意见和建议。开源地址：https://github.com/tencent/matrix 请给 Matrix 一个 Star！欢迎提出你的 issue 和 PR。
 
 
