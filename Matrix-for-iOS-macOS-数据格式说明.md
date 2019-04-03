@@ -47,13 +47,13 @@
 
 当 MatrixIssue 对象的 issueTag 为 `+[WCCrashBlockMonitorPlugin getTag]`，reportType 为 `EMCrashBlockReportType_Crash`时，MatrixIssue 携带的数据为崩溃日志。
 
-崩溃日志数据格式为 JSON：[示例](Resource/crash-sample.txt)。
+崩溃日志数据格式为 JSON：[示例](recource/crash-sample.txt)。
 
 #### 卡顿日志
 
 当 MatrixIssue 对象的 issueTag 为 `+[WCCrashBlockMonitorPlugin getTag]`，reportType 为 `EMCrashBlockReportType_Lag` 时，MatrixIssue 携带的数据为卡顿日志。
 
-卡顿日志数据格式为 JSON：[示例](Resource/block-killed-lag-sample.txt)。
+卡顿日志数据格式为 JSON：[示例](recource/block-killed-lag-sample.txt)。
 
 卡顿日志对应的 MatrixIssue 中，customInfo 带有说明信息：
 	
@@ -75,7 +75,7 @@
 
 当 MatrixIssue 对象的 issueTag 为 `+[WCMemoryStatPlugin getTag]`时， MatrixIssue 携带的数据为爆内存数据。
 
-爆内存数据格式为 JSON 格式：[示例](Resource/oom-info-sample.txt)。
+爆内存数据格式为 JSON 格式：[示例](recource/oom-info-sample.txt)。
 
 **重要**
 >数据中 uuid 指地址对应的二进制的 uuid，offset 为在二进制符号的地址偏移。
