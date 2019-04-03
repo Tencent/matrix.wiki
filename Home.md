@@ -25,8 +25,8 @@
 * English
    * Basic Tutorial
    * Advanced Tutorial
-     [configuration-of-matrix](https://github.com/Tencent/matrix/wiki/configuration-of-matrix-en)
-     [Data-Format](https://github.com/Tencent/matrix/wiki/data-format-info-en)
+     * [configuration-of-matrix](https://github.com/Tencent/matrix/wiki/configuration-of-matrix-en)
+     * [Data-Format](https://github.com/Tencent/matrix/wiki/data-format-info-en)
    * Technical Documentation
 
 # 常见问题
