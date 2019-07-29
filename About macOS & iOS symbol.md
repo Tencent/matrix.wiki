@@ -125,7 +125,7 @@ nm 可以直接查看除了调试符号之外的所有符号，包括全局符�
 
 nm -g 可以只查看全局符号（external symbol）：
 
-![nm-g查看看符号](images/AboutSymbol/nm-g%E6%9F%A5%E7%9C%8B%E7%9C%8B%E7%AC%A6%E5%8F%B7.png)
+![nm-g查看看符号](images/AboutSymbol/nm_g_show_symbols.png)
 
 -------
 
@@ -172,11 +172,11 @@ MachOView 可以可视化 Mach-O 以及 dSYM 文件。
 
 一份原始的崩溃日志中的堆栈：
 
-![符号化前的堆栈](images/AboutSymbol/%E7%AC%A6%E5%8F%B7%E5%8C%96%E5%89%8D%E7%9A%84%E5%A0%86%E6%A0%88.png)
+![符号化前的堆栈](images/AboutSymbol/before_symbolicate.png)
 
 堆栈符号翻译后，可以看到地址对应的函数名以及对应的文件行号：
 
-![符号化后的堆栈](images/AboutSymbol/%E7%AC%A6%E5%8F%B7%E5%8C%96%E5%90%8E%E7%9A%84%E5%A0%86%E6%A0%88.png)
+![符号化后的堆栈](images/AboutSymbol/after_symbolicate.png)
 
 简单讲，符号翻译过程中通过 Symbol Table 解析出地址对应的函数名称，通过 DWAFT 信息解析出地址对应的文件名行号信息。
 
