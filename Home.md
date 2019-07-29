@@ -34,3 +34,4 @@
 
 # 常见问题
  * [常见问题解答](https://github.com/Tencent/matrix/wiki/Matrix-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98) 
+ * [关于Mac/iOS平台的符号](https:github.com/Tencent/matrix/wiki/关于Mac/iOS平台的符号)
