@@ -51,7 +51,7 @@ The crash log data format is **JSON**: [sample](recource/crash-sample.txt).
 
 #### Lag Log
 
-When the `issueTag` of the `MatrixIssue` object is `+[WCCrashBlockMonitorPlugin getTag]` and the `reportType` is `EMCrashBlockReportType_Lag`, the data carried by `MatrixIssue` is the lag log.
+When the `issueTag` of the `MatrixIssue` object is `+[WCCrashBlockMonitorPlugin getTag]` and the `reportType` is `EMCrashBlockReportType_Lag`, the data carried by `MatrixIssue` is the lag log (except `dumptype` is 2011)
 
 The lag log data format is **JSON**: [sample](recource/block-killed-lag-sample.txt).
 
@@ -68,6 +68,16 @@ In the `MatrixIssue` corresponding to the lag log, `customInfo` has additional i
 * **`g_crash_block_monitor_custom_report_id` "reportID"**
 	
 	The `reportID` of all the lag logs contained in the current `MatrixIssue` data, `reportID` makes it easy to manage the lag logs.
+
+Use **matrix/matrix-iOS/Script/ks2apple.py** to parse the JSON to a plain text.
+
+#### Power-Consuming Stack
+
+When the `issueTag` of the `MatrixIssue` object is `+[WCCrashBlockMonitorPlugin getTag]` and the `reportType` is `EMCrashBlockReportType_Lag`, and the `dumpType` of the `customInfo` in `MatrixIssue` is `EDumpType_PowerConsume 2011`, the data carried by `MatrixIssue` is the power-consuming stack.
+
+The Power-Consuming Stack format is **JSON**: [sample](recource/power-comsuming-stack.txt).
+
+Use **matrix/matrix-iOS/Script/battery2apple.py** to parse the JSON to a plain text.
 
 ## Data of WCMemoryStatPlugin
 

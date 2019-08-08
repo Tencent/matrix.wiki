@@ -64,9 +64,9 @@ void kscrash_crashCallback(const KSCrashReportWriter *writer)
 
 * **reportStrategy**
 
-	默认是 EWCCrashBlockReportStrategy_Default.
+	默认是 EWCCrashBlockReportStrategy_All.
 	
-	设置为 EWCCrashBlockReportStrategy_Default，崩溃日志在应用下次重启之后会通过 `onReportIssue:` 回调；卡顿日志在应用每次进前台时，将当天一种卡顿类型的日志通过 `onReportIssue:` 回调。
+	设置为 EWCCrashBlockReportStrategy_Auto，崩溃日志在应用下次重启之后会通过 `onReportIssue:` 回调；卡顿日志在应用每次进前台时，将当天一种卡顿类型的日志通过 `onReportIssue:` 回调。
 	
 	设置为 EWCCrashBlockReportStrategy_All，崩溃日志在应用下次重启之后会通过 `onReportIssue:` 回调；卡顿日志在应用每次进前台时，将全部卡顿日志通过 `onReportIssue:` 回调。
 	
@@ -131,7 +131,7 @@ WCBlockMonitorConfiguration 的各个配置字段说明：
 
 * **EDumpType_CPUBlock 2003**
 
-	CPU过高卡顿；检测到当前应用占用CPU过高。
+	CPU过高堆栈；检测到当前应用占用CPU过高。
 
 * **EDumpType_LaunchBlock 2007**
 
@@ -139,7 +139,9 @@ WCBlockMonitorConfiguration 的各个配置字段说明：
 
 * **EDumpType_CPUIntervalHigh 2008**
 
-	CPU时间段内过高卡顿；检测到应用在前台连续一分钟CPU超过80%。
+	CPU时间段内过高堆栈；检测到应用在前台连续一分钟 CPU 超过80%。
+	
+	*EDumpType_CPUIntervalHigh 在 Matrix 加入耗电监控后已经弃用。*
 
 * **EDumpType_BlockThreadTooMuch 2009**
 
@@ -148,6 +150,10 @@ WCBlockMonitorConfiguration 的各个配置字段说明：
 * **EDumpType_BlockAndBeKilled 2010**
 
 	卡死卡顿；当应用重启时，检测到上次应用关闭是因为主线程卡顿导致应用被强制关闭，卡顿监控会把应用关闭前的卡顿标记为卡死卡顿。
+
+* **EDumpType_PowerConsume 2011**
+
+	耗电堆栈；检测到应用连续一分钟 CPU 占用超过80%，将一分钟内的耗 CPU 堆栈组合起来成为耗电堆栈。
 
 ## WCMemoryStatPlugin
 

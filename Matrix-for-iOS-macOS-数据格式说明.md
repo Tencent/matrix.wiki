@@ -51,7 +51,7 @@
 
 #### 卡顿日志
 
-当 MatrixIssue 对象的 issueTag 为 `+[WCCrashBlockMonitorPlugin getTag]`，reportType 为 `EMCrashBlockReportType_Lag` 时，MatrixIssue 携带的数据为卡顿日志。
+当 MatrixIssue 对象的 issueTag 为 `+[WCCrashBlockMonitorPlugin getTag]`，reportType 为 `EMCrashBlockReportType_Lag` 时，MatrixIssue 携带的数据为卡顿日志（除了 dumpType 为 2011时）。
 
 卡顿日志数据格式为 JSON：[示例](recource/block-killed-lag-sample.txt)。
 
@@ -68,6 +68,16 @@
 * **`g_crash_block_monitor_custom_report_id` "reportID"**
 	
 	当前 MatrixIssue 数据中包含的所有卡顿日志的 reportID，便于管理存储在本地的卡顿日志。
+
+可以使用 **matrix/matrix-iOS/Script/ks2apple.py** 对 JSON 文件进行解析。
+
+#### 耗电堆栈
+
+当 MatrixIssue 对象的 issueTag 为 `+[WCCrashBlockMonitorPlugin getTag]`，reportType 为 `EMCrashBlockReportType_Lag` ，MatrixIssue 中的 customInfo 的 `dumptype` 为 `EDumpType_PowerConsume 2011` 时，MatrixIssue 携带的数据为耗电堆栈。
+
+耗电堆栈数据格式为 JSON: [示例](recource/power-comsuming-stack.txt)。
+
+可以使用 **matrix/matrix-iOS/Script/battery2apple.py** 对 JSON 文件进行解析。
 
 ## WCMemoryStatPlugin 的数据
 
