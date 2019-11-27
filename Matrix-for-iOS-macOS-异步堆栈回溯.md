@@ -82,7 +82,7 @@ static inline dispatch_block_t blockRecordAsyncTrace(dispatch_block_t block)
 
 在程序实际执行的过程当中，耗电严重的情况可能是由多个线程一起作用造成的。按照上面的方式，Matrix 将所有耗电线程的堆栈进行回溯后拿到完整的耗电堆栈，作为此刻程序执行过程的耗电堆栈进行上报。
 
-对于 dispatch 函数的 hook过程，我们参考了 @xiaobochen 在 [《iOS异步堆栈回溯解决 dispatch_client_callout 系统堆栈 crash 》](http://km.oa.com/group/1587/articles/show/373536) 中介绍的方法去记录异步堆栈。这篇文章介绍了 hook dispatch 函数的一种实现方式。
+对于 dispatch 函数的 hook 过程，我们使用 [fishhook](https://github.com/facebook/fishhook) 去拦截 dispatch 的各个异步接口，进而记录各自的异步堆栈。
 
 dispatch 的异步接口一共包括 async / async_f / after / after_f / barrier_async / barrier_async_f 六个，这六个接口按照执行函数的类型可以分为 block 和 func 两类，而我们的 hook 方式也是分为这两类来进行的。
 
